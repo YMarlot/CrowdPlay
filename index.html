@@ -1,0 +1,2693 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a0a0f">
+<title>CrowdPlay — Le Jukebox Social</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════
+   CROWDPLAY — DESIGN SYSTEM & GLOBAL STYLES
+   Aesthetic: Neon Noir — Parisian nightlife meets premium SaaS
+   ═══════════════════════════════════════════════════════ */
+
+:root {
+  --bg-deep: #07070c;
+  --bg-base: #0a0a12;
+  --bg-surface: #111120;
+  --bg-card: #16162a;
+  --bg-card-hover: #1c1c36;
+  --bg-elevated: #1e1e3a;
+
+  --accent-hot: #ff2d6a;
+  --accent-pink: #ff5c8d;
+  --accent-magenta: #e040a0;
+  --accent-glow: rgba(255, 45, 106, 0.3);
+  --accent-glow-strong: rgba(255, 45, 106, 0.6);
+  --accent-blue: #4060ff;
+  --accent-cyan: #00d4ff;
+  --accent-green: #00e676;
+  --accent-amber: #ffab00;
+  --accent-red: #ff3d3d;
+
+  --text-primary: #eee8f5;
+  --text-secondary: #9d96b0;
+  --text-muted: #5e5878;
+  --text-inverse: #07070c;
+
+  --gradient-brand: linear-gradient(135deg, #ff2d6a 0%, #e040a0 50%, #8040ff 100%);
+  --gradient-brand-h: linear-gradient(90deg, #ff2d6a 0%, #e040a0 50%, #8040ff 100%);
+  --gradient-surface: linear-gradient(180deg, rgba(255,45,106,0.06) 0%, transparent 60%);
+  --gradient-card: linear-gradient(145deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+
+  --glass: rgba(22, 22, 42, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-border-hover: rgba(255, 255, 255, 0.12);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 100px;
+
+  --shadow-glow: 0 0 30px rgba(255, 45, 106, 0.15);
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.3);
+  --shadow-elevated: 0 8px 40px rgba(0,0,0,0.5);
+
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --noise-opacity: 0.025;
+  --client-glow-opacity: 1;
+  --np-card-bg: linear-gradient(145deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+  --np-card-border: rgba(255, 45, 106, 0.15);
+  --scrollbar-track: transparent;
+  --input-bg: var(--bg-card);
+  --input-border: var(--glass-border);
+  --qr-shadow: 0 0 30px rgba(255, 45, 106, 0.15);
+}
+
+/* ─── LIGHT THEME ─── */
+[data-theme="light"] {
+  --bg-deep: #f4f1f8;
+  --bg-base: #f0ecf5;
+  --bg-surface: #e8e3f0;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8f5fc;
+  --bg-elevated: #ede8f4;
+
+  --accent-hot: #e0245a;
+  --accent-pink: #e84888;
+  --accent-magenta: #c23090;
+  --accent-glow: rgba(224, 36, 90, 0.15);
+  --accent-glow-strong: rgba(224, 36, 90, 0.3);
+  --accent-blue: #3050e0;
+  --accent-cyan: #0098c8;
+  --accent-green: #00a858;
+  --accent-amber: #d09000;
+  --accent-red: #d42020;
+
+  --text-primary: #1a1428;
+  --text-secondary: #6b6080;
+  --text-muted: #9890a8;
+  --text-inverse: #f4f1f8;
+
+  --gradient-brand: linear-gradient(135deg, #e0245a 0%, #c23090 50%, #6830d0 100%);
+  --gradient-brand-h: linear-gradient(90deg, #e0245a 0%, #c23090 50%, #6830d0 100%);
+  --gradient-surface: linear-gradient(180deg, rgba(224,36,90,0.04) 0%, transparent 60%);
+  --gradient-card: linear-gradient(145deg, rgba(255,255,255,1) 0%, rgba(248,245,252,1) 100%);
+
+  --glass: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-border-hover: rgba(0, 0, 0, 0.15);
+
+  --shadow-glow: 0 4px 20px rgba(224, 36, 90, 0.1);
+  --shadow-card: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-elevated: 0 8px 30px rgba(0,0,0,0.1);
+
+  --noise-opacity: 0.012;
+  --client-glow-opacity: 0.5;
+  --np-card-bg: linear-gradient(145deg, #ffffff 0%, #faf7ff 100%);
+  --np-card-border: rgba(224, 36, 90, 0.12);
+  --scrollbar-track: rgba(0,0,0,0.03);
+  --input-bg: #f4f1f8;
+  --input-border: rgba(0,0,0,0.1);
+  --qr-shadow: 0 4px 24px rgba(0,0,0,0.1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background 0.4s var(--ease-smooth), color 0.4s var(--ease-smooth);
+}
+
+/* Light theme specific overrides */
+[data-theme="light"] .np-card::before { opacity: 0; }
+
+[data-theme="light"] .client-header {
+  background: rgba(244, 241, 248, 0.88);
+  border-bottom-color: rgba(0,0,0,0.06);
+}
+
+[data-theme="light"] .mgr-header {
+  background: rgba(244, 241, 248, 0.92);
+  border-bottom-color: rgba(0,0,0,0.06);
+}
+
+[data-theme="light"] .toast {
+  background: rgba(255,255,255,0.9);
+  border-color: rgba(0,0,0,0.08);
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .queue-item,
+[data-theme="light"] .mgr-panel,
+[data-theme="light"] .stat-card {
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+[data-theme="light"] .mgr-now-playing {
+  background: linear-gradient(135deg, rgba(224,36,90,0.06), rgba(104,48,208,0.04));
+  border-color: rgba(224,36,90,0.12);
+}
+
+[data-theme="light"] .vote-btn {
+  background: rgba(0,0,0,0.03);
+  border-color: rgba(0,0,0,0.08);
+}
+
+[data-theme="light"] .vote-btn.voted {
+  background: rgba(224,36,90,0.1);
+  border-color: rgba(224,36,90,0.3);
+}
+
+[data-theme="light"] .search-input:focus {
+  border-color: rgba(224, 36, 90, 0.35);
+  box-shadow: 0 0 0 3px rgba(224, 36, 90, 0.08);
+  background: #fff;
+}
+
+[data-theme="light"] .genre-tag.active {
+  background: rgba(224, 36, 90, 0.1);
+  border-color: rgba(224, 36, 90, 0.35);
+}
+
+[data-theme="light"] .blacklist-tag {
+  background: rgba(212, 32, 32, 0.06);
+  border-color: rgba(212, 32, 32, 0.15);
+}
+
+[data-theme="light"] .btn-primary {
+  box-shadow: 0 4px 16px rgba(224, 36, 90, 0.2);
+}
+
+[data-theme="light"] .mgr-queue-item:hover {
+  background: rgba(0,0,0,0.02);
+}
+
+[data-theme="light"] .search-result-item:active {
+  background: rgba(224,36,90,0.06);
+}
+
+[data-theme="light"] .energy-slider {
+  background: #e0dce8;
+}
+
+[data-theme="light"] .mode-switcher {
+  background: rgba(255,255,255,0.9);
+  border-color: rgba(0,0,0,0.08);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: var(--noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  transition: opacity 0.4s;
+}
+
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); }
+a { color: inherit; text-decoration: none; }
+button { font-family: var(--font-body); cursor: pointer; border: none; background: none; color: inherit; }
+input, select, textarea { font-family: var(--font-body); }
+img { display: block; max-width: 100%; }
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+/* ═══════════════════════════════════════════════════════
+   UTILITY CLASSES
+   ═══════════════════════════════════════════════════════ */
+
+.gradient-text {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--gradient-brand);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: var(--radius-full);
+  transition: all 0.3s var(--ease-out);
+  box-shadow: 0 4px 20px rgba(255, 45, 106, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 30px rgba(255, 45, 106, 0.45);
+}
+
+.btn-primary:active { transform: translateY(0) scale(0.97); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 0.85rem;
+  border-radius: var(--radius-full);
+  transition: all 0.3s var(--ease-out);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--glass-border-hover);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-live {
+  background: rgba(0, 230, 118, 0.15);
+  color: var(--accent-green);
+}
+
+.badge-dj {
+  background: rgba(255, 171, 0, 0.15);
+  color: var(--accent-amber);
+}
+
+/* ═══════════════════════════════════════════════════════
+   APP SHELL & NAVIGATION
+   ═══════════════════════════════════════════════════════ */
+
+#app { min-height: 100dvh; }
+
+.app-view { display: none; min-height: 100dvh; }
+.app-view.active { display: block; }
+
+/* Mode switcher (dev) */
+.mode-switcher {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+}
+
+.mode-btn {
+  padding: 8px 16px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  transition: all 0.3s var(--ease-out);
+  letter-spacing: 0.3px;
+}
+
+.mode-btn.active {
+  background: var(--gradient-brand);
+  color: white;
+}
+
+.mode-btn:not(.active):hover {
+  background: rgba(255,255,255,0.06);
+}
+
+[data-theme="light"] .mode-btn:not(.active):hover {
+  background: rgba(0,0,0,0.05);
+}
+
+.theme-toggle {
+  border-left: 1px solid var(--glass-border);
+  margin-left: 2px;
+  padding-left: 12px !important;
+  min-width: 40px;
+  transition: all 0.3s var(--ease-spring);
+}
+
+.theme-toggle:hover { transform: scale(1.1); }
+.theme-toggle:active { transform: scale(0.9); }
+
+.theme-icon {
+  font-size: 0.9rem;
+  display: block;
+  transition: transform 0.5s var(--ease-spring);
+}
+
+.theme-icon.spin { transform: rotate(360deg); }
+
+/* ═══════════════════════════════════════════════════════
+   CLIENT VIEW — MOBILE JUKEBOX
+   ═══════════════════════════════════════════════════════ */
+
+.client-view {
+  max-width: 480px;
+  margin: 0 auto;
+  padding-bottom: 100px;
+  position: relative;
+}
+
+/* Ambient background glow */
+.client-view::before {
+  content: '';
+  position: fixed;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120%;
+  height: 50%;
+  background: radial-gradient(ellipse at center, rgba(255,45,106,0.08) 0%, rgba(128,64,255,0.04) 40%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--client-glow-opacity);
+  transition: opacity 0.4s;
+}
+
+.client-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 16px 20px;
+  background: rgba(7, 7, 12, 0.85);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.client-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.venue-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.venue-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--gradient-brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  color: white;
+}
+
+.venue-info h1 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.venue-vibe {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.venue-vibe .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.client-suggestions-left {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-align: right;
+  line-height: 1.3;
+}
+
+.client-suggestions-left span {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent-pink);
+  font-family: var(--font-display);
+}
+
+/* Now Playing */
+.now-playing {
+  position: relative;
+  padding: 24px 20px;
+  z-index: 1;
+}
+
+.now-playing-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent-hot);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.now-playing-label .eq-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.eq-bar {
+  width: 3px;
+  background: var(--accent-hot);
+  border-radius: 2px;
+  animation: eq-bounce 0.8s ease-in-out infinite alternate;
+}
+
+.eq-bar:nth-child(1) { height: 4px; animation-delay: 0s; }
+.eq-bar:nth-child(2) { height: 8px; animation-delay: 0.15s; }
+.eq-bar:nth-child(3) { height: 6px; animation-delay: 0.3s; }
+.eq-bar:nth-child(4) { height: 10px; animation-delay: 0.1s; }
+
+@keyframes eq-bounce {
+  0% { height: 3px; }
+  100% { height: 12px; }
+}
+
+.np-card {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  background: var(--np-card-bg);
+  border: 1px solid var(--np-card-border);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+
+.np-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,45,106,0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.np-artwork {
+  width: 90px;
+  height: 90px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.np-artwork-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.np-artwork-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  background: linear-gradient(135deg, var(--accent-hot), var(--accent-magenta));
+}
+
+.np-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 1;
+}
+
+.np-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}
+
+.np-artist {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 12px;
+}
+
+.np-progress {
+  width: 100%;
+  height: 3px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.np-progress-bar {
+  height: 100%;
+  background: var(--gradient-brand-h);
+  border-radius: 2px;
+  transition: width 1s linear;
+}
+
+.np-time {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.np-suggested-by {
+  margin-top: 8px;
+  font-size: 0.7rem;
+  color: var(--accent-pink);
+  opacity: 0.8;
+}
+
+/* Search Bar */
+.search-section {
+  padding: 0 20px 20px;
+  z-index: 1;
+  position: relative;
+}
+
+.search-wrapper {
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 20px 14px 48px;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  outline: none;
+  transition: all 0.3s var(--ease-out);
+}
+
+.search-input::placeholder { color: var(--text-muted); }
+
+.search-input:focus {
+  border-color: rgba(255, 45, 106, 0.4);
+  box-shadow: 0 0 0 3px rgba(255, 45, 106, 0.1);
+  background: var(--bg-card-hover);
+}
+
+.search-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: color 0.3s;
+}
+
+.search-input:focus + .search-icon + .search-clear,
+.search-input:focus ~ .search-icon { color: var(--accent-pink); }
+
+.search-clear {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+
+.search-clear.visible { display: flex; }
+.search-clear:hover { background: var(--accent-hot); color: white; }
+
+/* Search Results */
+.search-results {
+  padding: 0 20px;
+  z-index: 1;
+  position: relative;
+}
+
+.search-results-header {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  padding-left: 4px;
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  transition: all 0.2s var(--ease-out);
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+
+.search-result-item:hover { background: rgba(255,255,255,0.04); }
+
+.search-result-item:active {
+  transform: scale(0.98);
+  background: rgba(255,45,106,0.08);
+}
+
+.sr-art {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--bg-elevated);
+}
+
+.sr-art-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.sr-info { flex: 1; min-width: 0; }
+.sr-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sr-artist {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sr-add-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,45,106,0.12);
+  color: var(--accent-hot);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  transition: all 0.2s var(--ease-spring);
+}
+
+.sr-add-btn:hover {
+  background: var(--accent-hot);
+  color: white;
+  transform: scale(1.1);
+}
+
+.sr-add-btn.added {
+  background: var(--accent-green);
+  color: white;
+}
+
+/* Queue Section */
+.queue-section {
+  padding: 24px 20px;
+  z-index: 1;
+  position: relative;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-count {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.queue-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  margin-bottom: 8px;
+  transition: all 0.3s var(--ease-out), background 0.4s, border-color 0.4s;
+  animation: slideIn 0.4s var(--ease-out) both;
+}
+
+.queue-item:hover { border-color: var(--glass-border-hover); }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.queue-rank {
+  width: 24px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.queue-rank.top { color: var(--accent-hot); }
+
+.queue-art {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--bg-elevated);
+}
+
+.queue-art-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.queue-info { flex: 1; min-width: 0; }
+.queue-title {
+  font-weight: 600;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.queue-artist {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.vote-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--glass-border);
+  transition: all 0.2s var(--ease-spring);
+  flex-shrink: 0;
+  min-width: 48px;
+}
+
+.vote-btn:hover {
+  background: rgba(255,45,106,0.1);
+  border-color: rgba(255,45,106,0.3);
+}
+
+.vote-btn.voted {
+  background: rgba(255,45,106,0.15);
+  border-color: rgba(255,45,106,0.4);
+  color: var(--accent-hot);
+}
+
+.vote-btn:active { transform: scale(0.9); }
+
+.vote-arrow {
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.vote-count {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* DJ Mode Banner */
+.dj-mode-banner {
+  display: none;
+  padding: 14px 20px;
+  background: linear-gradient(90deg, rgba(255,171,0,0.15), rgba(255,171,0,0.05));
+  border-bottom: 1px solid rgba(255,171,0,0.2);
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-amber);
+}
+
+.dj-mode-banner.active { display: block; }
+
+/* Notification Toast */
+.toast {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  padding: 14px 24px;
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 500;
+  z-index: 5000;
+  opacity: 0;
+  transition: all 0.4s var(--ease-spring);
+  white-space: nowrap;
+  box-shadow: var(--shadow-elevated);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast.success { border-color: rgba(0,230,118,0.3); }
+.toast.success::before {
+  content: '✓ ';
+  color: var(--accent-green);
+  font-weight: 700;
+}
+
+.toast.playing {
+  border-color: rgba(255,45,106,0.4);
+  background: linear-gradient(135deg, rgba(255,45,106,0.2), var(--glass));
+}
+.toast.playing::before {
+  content: '🎵 ';
+}
+
+.toast.error { border-color: rgba(255,61,61,0.3); }
+.toast.error::before {
+  content: '✗ ';
+  color: var(--accent-red);
+  font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════════════════
+   MANAGER DASHBOARD
+   ═══════════════════════════════════════════════════════ */
+
+.manager-view {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  padding-top: 70px;
+}
+
+.mgr-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 14px 24px;
+  background: rgba(7, 7, 12, 0.9);
+  backdrop-filter: blur(30px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.mgr-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mgr-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mgr-logo-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--gradient-brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+  font-family: var(--font-display);
+}
+
+.mgr-logo-text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.mgr-logo-text span { color: var(--accent-hot); }
+
+.mgr-status {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.mgr-dj-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-out);
+}
+
+.mgr-dj-toggle.active {
+  background: rgba(255, 171, 0, 0.15);
+  border-color: rgba(255, 171, 0, 0.3);
+  color: var(--accent-amber);
+}
+
+.toggle-switch {
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  position: relative;
+  transition: background 0.3s;
+}
+
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  transition: all 0.3s var(--ease-spring);
+}
+
+.mgr-dj-toggle.active .toggle-switch {
+  background: var(--accent-amber);
+}
+
+.mgr-dj-toggle.active .toggle-switch::after {
+  transform: translateX(16px);
+  background: white;
+}
+
+/* Dashboard Grid */
+.mgr-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .mgr-grid { grid-template-columns: 1fr; }
+}
+
+.mgr-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  transition: border-color 0.3s;
+}
+
+.mgr-panel:hover { border-color: var(--glass-border-hover); }
+
+.mgr-panel-full { grid-column: 1 / -1; }
+
+.mgr-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.mgr-panel-title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mgr-panel-title svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent-pink);
+}
+
+/* Queue Controls */
+.mgr-queue-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.02);
+  border: 1px solid transparent;
+  margin-bottom: 6px;
+  transition: all 0.2s var(--ease-out);
+}
+
+.mgr-queue-item:hover {
+  background: rgba(255,255,255,0.04);
+  border-color: var(--glass-border);
+}
+
+.mgr-queue-info { flex: 1; min-width: 0; }
+.mgr-queue-title {
+  font-weight: 600;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mgr-queue-meta {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.mgr-queue-votes {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--accent-pink);
+  min-width: 28px;
+  text-align: center;
+}
+
+.mgr-queue-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.mgr-action-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  transition: all 0.2s var(--ease-spring);
+  background: transparent;
+}
+
+.mgr-action-btn:hover { background: rgba(255,255,255,0.08); transform: scale(1.1); }
+.mgr-action-btn.danger:hover { background: rgba(255,61,61,0.15); color: var(--accent-red); }
+.mgr-action-btn.boost:hover { background: rgba(0,230,118,0.15); color: var(--accent-green); }
+.mgr-action-btn.pin:hover { background: rgba(255,171,0,0.15); color: var(--accent-amber); }
+.mgr-action-btn.skip:hover { background: rgba(64,96,255,0.15); color: var(--accent-blue); }
+
+/* Stats Row */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 600px) {
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+.stat-card {
+  padding: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-value.pink { color: var(--accent-hot); }
+.stat-value.green { color: var(--accent-green); }
+.stat-value.blue { color: var(--accent-cyan); }
+.stat-value.amber { color: var(--accent-amber); }
+
+.stat-label {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+/* Analytics Charts */
+.chart-container {
+  height: 200px;
+  position: relative;
+  margin-top: 12px;
+}
+
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 100%;
+  padding: 0 8px;
+  gap: 8px;
+}
+
+.bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: 60px;
+}
+
+.bar-fill {
+  width: 100%;
+  border-radius: 6px 6px 2px 2px;
+  background: var(--gradient-brand);
+  min-height: 4px;
+  transition: height 0.8s var(--ease-out);
+  position: relative;
+}
+
+.bar-fill::after {
+  content: attr(data-val);
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+}
+
+.bar-label {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Top Songs List */
+.top-song {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.top-song:last-child { border-bottom: none; }
+
+.top-rank {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  width: 24px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.top-rank:nth-child(1) { color: var(--accent-hot); }
+
+.top-song:nth-child(1) .top-rank { color: var(--accent-hot); }
+.top-song:nth-child(2) .top-rank { color: var(--accent-pink); }
+.top-song:nth-child(3) .top-rank { color: var(--accent-magenta); }
+
+.top-song-info { flex: 1; min-width: 0; }
+.top-song-title {
+  font-weight: 600;
+  font-size: 0.82rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.top-song-artist {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.top-song-plays {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--accent-pink);
+}
+
+/* Genre Tags */
+.genre-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.genre-tag {
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-spring);
+  border: 1px solid var(--glass-border);
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.genre-tag:hover { border-color: var(--glass-border-hover); color: var(--text-primary); }
+
+.genre-tag.active {
+  background: rgba(255, 45, 106, 0.15);
+  border-color: rgba(255, 45, 106, 0.4);
+  color: var(--accent-hot);
+}
+
+/* Energy Slider */
+.energy-slider-container {
+  margin-top: 16px;
+}
+
+.energy-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.energy-time {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.energy-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bg-elevated);
+  outline: none;
+}
+
+.energy-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(255,45,106,0.4);
+}
+
+.energy-label {
+  font-size: 0.7rem;
+  width: 60px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.energy-label.chill { color: var(--accent-cyan); }
+.energy-label.medium { color: var(--accent-amber); }
+.energy-label.high { color: var(--accent-hot); }
+
+/* QR Code Section */
+.qr-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+}
+
+.qr-code-box {
+  width: 180px;
+  height: 180px;
+  background: white;
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--qr-shadow);
+  transition: box-shadow 0.4s;
+}
+
+.qr-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Planning Horaire */
+.planning-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.planning-slot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.02);
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+.planning-slot:hover { border-color: var(--glass-border); }
+
+.planning-time {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  width: 90px;
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+.planning-mood {
+  flex: 1;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.planning-energy {
+  width: 60px;
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Blacklist */
+.blacklist-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.blacklist-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 61, 61, 0.1);
+  border: 1px solid rgba(255, 61, 61, 0.2);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--accent-red);
+}
+
+.blacklist-remove {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255,61,61,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.blacklist-remove:hover { background: var(--accent-red); color: white; }
+
+/* Now Playing in Manager */
+.mgr-now-playing {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  background: linear-gradient(135deg, rgba(255,45,106,0.08), rgba(128,64,255,0.05));
+  border: 1px solid rgba(255,45,106,0.15);
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+}
+
+.mgr-np-art {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.mgr-np-info { flex: 1; }
+.mgr-np-title { font-weight: 700; font-size: 0.95rem; }
+.mgr-np-artist { font-size: 0.8rem; color: var(--text-secondary); }
+
+.mgr-np-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.mgr-np-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: all 0.2s var(--ease-spring);
+}
+
+.mgr-np-btn:hover { border-color: var(--accent-hot); transform: scale(1.1); }
+
+/* ═══════════════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════════════ */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-in {
+  animation: fadeUp 0.6s var(--ease-out) both;
+}
+
+.animate-in:nth-child(1) { animation-delay: 0.05s; }
+.animate-in:nth-child(2) { animation-delay: 0.1s; }
+.animate-in:nth-child(3) { animation-delay: 0.15s; }
+.animate-in:nth-child(4) { animation-delay: 0.2s; }
+.animate-in:nth-child(5) { animation-delay: 0.25s; }
+.animate-in:nth-child(6) { animation-delay: 0.3s; }
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+  .mode-switcher {
+    top: auto;
+    bottom: 16px;
+    right: 50%;
+    transform: translateX(50%);
+  }
+
+  .manager-view { padding: 16px; padding-top: 70px; padding-bottom: 80px; }
+
+  .stats-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Mode Switcher -->
+<div class="mode-switcher">
+  <button class="mode-btn active" onclick="switchView('client')">Client</button>
+  <button class="mode-btn" onclick="switchView('manager')">Gérant</button>
+  <button class="mode-btn theme-toggle" onclick="toggleTheme()" id="themeToggle" title="Changer de thème">
+    <span class="theme-icon" id="themeIcon">☀️</span>
+  </button>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     CLIENT VIEW
+     ═══════════════════════════════════════════════════════ -->
+<div id="clientView" class="app-view active">
+  <div class="client-view">
+
+    <!-- DJ Mode Banner -->
+    <div class="dj-mode-banner" id="djBanner">
+      🎧 Mode DJ actif — Les suggestions sont temporairement désactivées
+    </div>
+
+    <!-- Header -->
+    <header class="client-header">
+      <div class="client-header-inner">
+        <div class="venue-brand">
+          <div class="venue-logo">CP</div>
+          <div class="venue-info">
+            <h1>Le Comptoir du Marais</h1>
+            <div class="venue-vibe">
+              <span class="dot"></span>
+              Vendredi soir — Vibes groovy
+            </div>
+          </div>
+        </div>
+        <div class="client-suggestions-left">
+          <span id="suggestionsLeft">2</span>
+          suggestions
+        </div>
+      </div>
+    </header>
+
+    <!-- Now Playing -->
+    <section class="now-playing animate-in">
+      <div class="now-playing-label">
+        <div class="eq-bars">
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+        </div>
+        EN COURS
+      </div>
+      <div class="np-card" id="nowPlayingCard">
+        <div class="np-artwork">
+          <div class="np-artwork-placeholder" id="npArt">🎵</div>
+        </div>
+        <div class="np-info">
+          <div class="np-title" id="npTitle">Alors on danse</div>
+          <div class="np-artist" id="npArtist">Stromae</div>
+          <div class="np-progress">
+            <div class="np-progress-bar" id="npProgress" style="width: 65%"></div>
+          </div>
+          <div class="np-time">
+            <span id="npCurrent">2:18</span>
+            <span id="npTotal">3:32</span>
+          </div>
+          <div class="np-suggested-by" id="npSuggestedBy">Suggéré par un client</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search -->
+    <section class="search-section animate-in">
+      <div class="search-wrapper">
+        <input type="text" class="search-input" id="searchInput" placeholder="Rechercher un titre ou artiste..." autocomplete="off">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <button class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </section>
+
+    <!-- Queue -->
+    <section class="queue-section animate-in">
+      <div class="section-header">
+        <h2 class="section-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          File d'attente
+        </h2>
+        <span class="section-count" id="queueCount">0 titres</span>
+      </div>
+      <div id="queueList"></div>
+    </section>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     MANAGER VIEW
+     ═══════════════════════════════════════════════════════ -->
+<div id="managerView" class="app-view">
+  <div class="manager-view">
+
+    <!-- Manager Header -->
+    <header class="mgr-header">
+      <div class="mgr-header-inner">
+        <div class="mgr-logo">
+          <div class="mgr-logo-icon">CP</div>
+          <div class="mgr-logo-text">Crowd<span>Play</span></div>
+          <span class="badge badge-live">● Live</span>
+        </div>
+        <div class="mgr-status">
+          <div class="mgr-dj-toggle" id="djToggle" onclick="toggleDJMode()">
+            🎧 Mode DJ
+            <div class="toggle-switch"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <div class="stats-row animate-in">
+      <div class="stat-card">
+        <div class="stat-value pink" id="statSuggestions">24</div>
+        <div class="stat-label">Suggestions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value green" id="statVotes">89</div>
+        <div class="stat-label">Votes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value blue" id="statUsers">16</div>
+        <div class="stat-label">Utilisateurs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value amber" id="statPlayed">12</div>
+        <div class="stat-label">Titres joués</div>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="mgr-grid">
+
+      <!-- Queue Control Panel -->
+      <div class="mgr-panel">
+        <div class="mgr-panel-header">
+          <div class="mgr-panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Lecture & File d'attente
+          </div>
+        </div>
+
+        <!-- Now Playing in Manager -->
+        <div class="mgr-now-playing">
+          <div class="mgr-np-art" id="mgrNpArt">🎵</div>
+          <div class="mgr-np-info">
+            <div class="mgr-np-title" id="mgrNpTitle">Alors on danse</div>
+            <div class="mgr-np-artist" id="mgrNpArtist">Stromae</div>
+          </div>
+          <div class="mgr-np-controls">
+            <button class="mgr-np-btn" onclick="skipTrack()" title="Passer">⏭</button>
+          </div>
+        </div>
+
+        <div id="mgrQueueList"></div>
+      </div>
+
+      <!-- Analytics -->
+      <div class="mgr-panel">
+        <div class="mgr-panel-header">
+          <div class="mgr-panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Activité par heure
+          </div>
+        </div>
+        <div class="chart-container">
+          <div class="bar-chart" id="hourlyChart"></div>
+        </div>
+      </div>
+
+      <!-- Top Songs -->
+      <div class="mgr-panel">
+        <div class="mgr-panel-header">
+          <div class="mgr-panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Top 5 ce soir
+          </div>
+        </div>
+        <div id="topSongsList"></div>
+      </div>
+
+      <!-- QR Code -->
+      <div class="mgr-panel">
+        <div class="mgr-panel-header">
+          <div class="mgr-panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            QR Code
+          </div>
+        </div>
+        <div class="qr-display">
+          <div class="qr-code-box">
+            <svg viewBox="0 0 160 160" width="160" height="160">
+              <!-- QR Code Pattern -->
+              <rect fill="#000" x="0" y="0" width="160" height="160" rx="4"/>
+              <!-- Position markers -->
+              <rect fill="#fff" x="8" y="8" width="40" height="40" rx="2"/>
+              <rect fill="#000" x="13" y="13" width="30" height="30" rx="2"/>
+              <rect fill="#fff" x="18" y="18" width="20" height="20" rx="1"/>
+              <rect fill="#000" x="22" y="22" width="12" height="12" rx="1"/>
+
+              <rect fill="#fff" x="112" y="8" width="40" height="40" rx="2"/>
+              <rect fill="#000" x="117" y="13" width="30" height="30" rx="2"/>
+              <rect fill="#fff" x="122" y="18" width="20" height="20" rx="1"/>
+              <rect fill="#000" x="126" y="22" width="12" height="12" rx="1"/>
+
+              <rect fill="#fff" x="8" y="112" width="40" height="40" rx="2"/>
+              <rect fill="#000" x="13" y="117" width="30" height="30" rx="2"/>
+              <rect fill="#fff" x="18" y="122" width="20" height="20" rx="1"/>
+              <rect fill="#000" x="22" y="126" width="12" height="12" rx="1"/>
+
+              <!-- Data modules -->
+              <rect fill="#fff" x="56" y="8" width="6" height="6"/>
+              <rect fill="#fff" x="68" y="8" width="6" height="6"/>
+              <rect fill="#fff" x="80" y="8" width="6" height="6"/>
+              <rect fill="#fff" x="56" y="20" width="6" height="6"/>
+              <rect fill="#fff" x="74" y="20" width="6" height="6"/>
+              <rect fill="#fff" x="92" y="20" width="6" height="6"/>
+              <rect fill="#fff" x="62" y="14" width="6" height="6"/>
+              <rect fill="#fff" x="86" y="14" width="6" height="6"/>
+              <rect fill="#fff" x="98" y="14" width="6" height="6"/>
+
+              <rect fill="#fff" x="56" y="32" width="6" height="6"/>
+              <rect fill="#fff" x="68" y="38" width="6" height="6"/>
+              <rect fill="#fff" x="80" y="32" width="6" height="6"/>
+              <rect fill="#fff" x="92" y="38" width="6" height="6"/>
+              <rect fill="#fff" x="62" y="44" width="6" height="6"/>
+              <rect fill="#fff" x="74" y="44" width="6" height="6"/>
+              <rect fill="#fff" x="86" y="44" width="6" height="6"/>
+
+              <!-- Middle area data -->
+              <rect fill="#fff" x="8" y="56" width="6" height="6"/>
+              <rect fill="#fff" x="20" y="62" width="6" height="6"/>
+              <rect fill="#fff" x="32" y="56" width="6" height="6"/>
+              <rect fill="#fff" x="14" y="68" width="6" height="6"/>
+              <rect fill="#fff" x="26" y="74" width="6" height="6"/>
+              <rect fill="#fff" x="38" y="68" width="6" height="6"/>
+              <rect fill="#fff" x="8" y="80" width="6" height="6"/>
+              <rect fill="#fff" x="20" y="86" width="6" height="6"/>
+              <rect fill="#fff" x="32" y="80" width="6" height="6"/>
+              <rect fill="#fff" x="44" y="86" width="6" height="6"/>
+
+              <rect fill="#fff" x="56" y="56" width="6" height="6"/>
+              <rect fill="#fff" x="68" y="62" width="6" height="6"/>
+              <rect fill="#fff" x="80" y="56" width="6" height="6"/>
+              <rect fill="#fff" x="92" y="62" width="6" height="6"/>
+              <rect fill="#fff" x="62" y="68" width="6" height="6"/>
+              <rect fill="#fff" x="74" y="74" width="6" height="6"/>
+              <rect fill="#fff" x="86" y="68" width="6" height="6"/>
+              <rect fill="#fff" x="56" y="80" width="6" height="6"/>
+              <rect fill="#fff" x="68" y="86" width="6" height="6"/>
+              <rect fill="#fff" x="80" y="80" width="6" height="6"/>
+              <rect fill="#fff" x="92" y="86" width="6" height="6"/>
+              <rect fill="#fff" x="98" y="74" width="6" height="6"/>
+
+              <rect fill="#fff" x="112" y="56" width="6" height="6"/>
+              <rect fill="#fff" x="124" y="62" width="6" height="6"/>
+              <rect fill="#fff" x="136" y="56" width="6" height="6"/>
+              <rect fill="#fff" x="118" y="68" width="6" height="6"/>
+              <rect fill="#fff" x="130" y="74" width="6" height="6"/>
+              <rect fill="#fff" x="142" y="68" width="6" height="6"/>
+              <rect fill="#fff" x="112" y="80" width="6" height="6"/>
+              <rect fill="#fff" x="124" y="86" width="6" height="6"/>
+              <rect fill="#fff" x="136" y="80" width="6" height="6"/>
+              <rect fill="#fff" x="148" y="86" width="6" height="6"/>
+
+              <!-- Bottom data -->
+              <rect fill="#fff" x="56" y="98" width="6" height="6"/>
+              <rect fill="#fff" x="68" y="104" width="6" height="6"/>
+              <rect fill="#fff" x="80" y="98" width="6" height="6"/>
+              <rect fill="#fff" x="92" y="104" width="6" height="6"/>
+              <rect fill="#fff" x="62" y="110" width="6" height="6"/>
+              <rect fill="#fff" x="74" y="116" width="6" height="6"/>
+              <rect fill="#fff" x="86" y="110" width="6" height="6"/>
+
+              <rect fill="#fff" x="56" y="122" width="6" height="6"/>
+              <rect fill="#fff" x="68" y="128" width="6" height="6"/>
+              <rect fill="#fff" x="80" y="134" width="6" height="6"/>
+              <rect fill="#fff" x="92" y="122" width="6" height="6"/>
+              <rect fill="#fff" x="104" y="128" width="6" height="6"/>
+              <rect fill="#fff" x="98" y="116" width="6" height="6"/>
+
+              <rect fill="#fff" x="112" y="112" width="6" height="6"/>
+              <rect fill="#fff" x="124" y="118" width="6" height="6"/>
+              <rect fill="#fff" x="136" y="112" width="6" height="6"/>
+              <rect fill="#fff" x="148" y="118" width="6" height="6"/>
+              <rect fill="#fff" x="118" y="130" width="6" height="6"/>
+              <rect fill="#fff" x="130" y="136" width="6" height="6"/>
+              <rect fill="#fff" x="142" y="130" width="6" height="6"/>
+              <rect fill="#fff" x="112" y="142" width="6" height="6"/>
+              <rect fill="#fff" x="136" y="148" width="6" height="6"/>
+              <rect fill="#fff" x="148" y="142" width="6" height="6"/>
+
+              <!-- CrowdPlay logo center -->
+              <rect fill="#000" x="64" y="64" width="32" height="32" rx="4"/>
+              <rect fill="#ff2d6a" x="68" y="68" width="24" height="24" rx="3"/>
+              <text x="80" y="84" font-family="Outfit,sans-serif" font-weight="800" font-size="11" fill="white" text-anchor="middle">CP</text>
+            </svg>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:0.8rem;font-weight:600;margin-bottom:4px;">Le Comptoir du Marais</div>
+            <div style="font-size:0.68rem;color:var(--text-muted);">crowdplay.fr/comptoir-marais</div>
+          </div>
+          <div class="qr-actions">
+            <button class="btn-secondary" onclick="showToast('QR Code téléchargé !', 'success')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Télécharger
+            </button>
+            <button class="btn-secondary" onclick="showToast('Lien copié !', 'success')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copier le lien
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Genre Config -->
+      <div class="mgr-panel">
+        <div class="mgr-panel-header">
+          <div class="mgr-panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+            ADN Musical
+          </div>
+        </div>
+        <div style="font-size:0.75rem;color:var(--text-secondary);margin-bottom:8px;">Genres autorisés</div>
+        <div class="genre-tags" id="genreTags"></div>
+
+        <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:20px;margin-bottom:8px;">Artistes & titres bannis</div>
+        <div class="blacklist-items" id="blacklistItems"></div>
+        <div style="margin-top:12px;">
+          <input type="text" class="search-input" placeholder="Ajouter un artiste à bannir..." style="padding:10px 16px;font-size:0.8rem;" id="blacklistInput" onkeydown="if(event.key==='Enter')addBlacklist()">
+        </div>
+      </div>
+
+      <!-- Energy Planner -->
+      <div class="mgr-panel">
+        <div class="mgr-panel-header">
+          <div class="mgr-panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Énergie par créneau
+          </div>
+        </div>
+        <div class="energy-slider-container" id="energySliders"></div>
+      </div>
+
+      <!-- Planning Horaire -->
+      <div class="mgr-panel">
+        <div class="mgr-panel-header">
+          <div class="mgr-panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Planning Horaire
+          </div>
+        </div>
+        <div class="planning-grid" id="planningGrid"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   CROWDPLAY — APPLICATION LOGIC
+   ═══════════════════════════════════════════════════════ */
+
+// ─── MOCK DATA ──────────────────────────────────────────
+
+const SONGS_DB = [
+  { id: 1,  title: "Alors on danse",           artist: "Stromae",          genre: "electro",    emoji: "🇧🇪", duration: 212 },
+  { id: 2,  title: "Djadja",                   artist: "Aya Nakamura",     genre: "pop-urbain", emoji: "💃", duration: 198 },
+  { id: 3,  title: "Blinding Lights",          artist: "The Weeknd",       genre: "pop",        emoji: "🌃", duration: 201 },
+  { id: 4,  title: "Formidable",               artist: "Stromae",          genre: "chanson",    emoji: "🎹", duration: 234 },
+  { id: 5,  title: "Get Lucky",                artist: "Daft Punk",        genre: "electro",    emoji: "🤖", duration: 248 },
+  { id: 6,  title: "Levitating",               artist: "Dua Lipa",         genre: "pop",        emoji: "✨", duration: 203 },
+  { id: 7,  title: "La vie en rose",           artist: "Édith Piaf",       genre: "chanson",    emoji: "🌹", duration: 195 },
+  { id: 8,  title: "Bande organisée",          artist: "Jul & SCH",        genre: "rap-fr",     emoji: "🔥", duration: 267 },
+  { id: 9,  title: "On verra",                 artist: "Nekfeu",           genre: "rap-fr",     emoji: "🎤", duration: 224 },
+  { id: 10, title: "Balance ton quoi",         artist: "Angèle",           genre: "pop",        emoji: "💅", duration: 213 },
+  { id: 11, title: "Around the World",         artist: "Daft Punk",        genre: "electro",    emoji: "🌍", duration: 210 },
+  { id: 12, title: "Don't Start Now",          artist: "Dua Lipa",         genre: "pop",        emoji: "💎", duration: 183 },
+  { id: 13, title: "Papaoutai",                artist: "Stromae",          genre: "electro",    emoji: "👨", duration: 233 },
+  { id: 14, title: "Tout oublier",             artist: "Angèle ft. Roméo Elvis", genre: "pop",  emoji: "💜", duration: 196 },
+  { id: 15, title: "Save Your Tears",          artist: "The Weeknd",       genre: "pop",        emoji: "😢", duration: 216 },
+  { id: 16, title: "One More Time",            artist: "Daft Punk",        genre: "electro",    emoji: "🔁", duration: 321 },
+  { id: 17, title: "Pookie",                   artist: "Aya Nakamura",     genre: "pop-urbain", emoji: "🍭", duration: 187 },
+  { id: 18, title: "La Kiffance",              artist: "Naps",             genre: "rap-fr",     emoji: "☀️", duration: 199 },
+  { id: 19, title: "Physical",                 artist: "Dua Lipa",         genre: "pop",        emoji: "💪", duration: 194 },
+  { id: 20, title: "Santé",                    artist: "Stromae",          genre: "electro",    emoji: "🥂", duration: 209 },
+  { id: 21, title: "La Bohème",                artist: "Charles Aznavour", genre: "chanson",    emoji: "🎭", duration: 247 },
+  { id: 22, title: "Starboy",                  artist: "The Weeknd ft. Daft Punk", genre: "pop", emoji: "⭐", duration: 230 },
+  { id: 23, title: "Je veux",                  artist: "Zaz",              genre: "chanson",    emoji: "🎶", duration: 208 },
+  { id: 24, title: "Requiem",                  artist: "Nekfeu",           genre: "rap-fr",     emoji: "🖤", duration: 236 },
+  { id: 25, title: "Dernière danse",           artist: "Indila",           genre: "pop",        emoji: "💫", duration: 218 },
+  { id: 26, title: "Nuit pauline",             artist: "Angèle",           genre: "pop",        emoji: "🌙", duration: 202 },
+  { id: 27, title: "Chandelier",               artist: "Sia",              genre: "pop",        emoji: "🕯️", duration: 217 },
+  { id: 28, title: "Lean On",                  artist: "Major Lazer & DJ Snake", genre: "electro", emoji: "🐍", duration: 176 },
+  { id: 29, title: "La Fête",                  artist: "Fianso",           genre: "rap-fr",     emoji: "🎉", duration: 192 },
+  { id: 30, title: "Comme d'habitude",         artist: "Claude François",  genre: "chanson",    emoji: "🎵", duration: 258 },
+];
+
+const GENRES = [
+  { id: "pop", label: "Pop", active: true },
+  { id: "electro", label: "Électro", active: true },
+  { id: "rap-fr", label: "Rap FR", active: true },
+  { id: "pop-urbain", label: "Pop Urbain", active: true },
+  { id: "chanson", label: "Chanson", active: true },
+  { id: "rock", label: "Rock", active: false },
+  { id: "jazz", label: "Jazz", active: false },
+  { id: "rnb", label: "R&B", active: false },
+  { id: "reggaeton", label: "Reggaeton", active: false },
+  { id: "classique", label: "Classique", active: false },
+];
+
+const BLACKLIST = ["Booba", "PNL", "6ix9ine"];
+
+const PLANNING = [
+  { time: "10h – 14h", mood: "☕ Brunch chill",           energy: 25, color: "var(--accent-cyan)" },
+  { time: "14h – 18h", mood: "🎵 Afternoon easy",         energy: 40, color: "var(--accent-cyan)" },
+  { time: "18h – 21h", mood: "🍸 Apéro groovy",           energy: 60, color: "var(--accent-amber)" },
+  { time: "21h – 00h", mood: "🔥 Soirée énergique",       energy: 85, color: "var(--accent-hot)" },
+  { time: "00h – 02h", mood: "🌙 Late night vibes",       energy: 70, color: "var(--accent-magenta)" },
+];
+
+const HOURLY_DATA = [
+  { hour: "18h", val: 3 },  { hour: "19h", val: 8 },  { hour: "20h", val: 14 },
+  { hour: "21h", val: 22 }, { hour: "22h", val: 31 }, { hour: "23h", val: 28 },
+  { hour: "00h", val: 18 }, { hour: "01h", val: 9 },
+];
+
+// ─── STATE ──────────────────────────────────────────────
+
+const STORAGE_KEY = 'crowdplay_state';
+const DEVICE_KEY = 'crowdplay_device';
+
+function getDeviceId() {
+  let id = localStorage.getItem(DEVICE_KEY);
+  if (!id) {
+    id = 'dev_' + Math.random().toString(36).substr(2, 12);
+    localStorage.setItem(DEVICE_KEY, id);
+  }
+  return id;
+}
+
+const deviceId = getDeviceId();
+
+let state = {
+  nowPlaying: { songId: 1, progress: 65, suggestedBy: "un client" },
+  queue: [
+    { songId: 5,  votes: 12, voters: ["dev_a","dev_b"], suggestedBy: "Table 4" },
+    { songId: 10, votes: 8,  voters: ["dev_c"], suggestedBy: "Comptoir" },
+    { songId: 3,  votes: 7,  voters: [], suggestedBy: "Table 2" },
+    { songId: 6,  votes: 5,  voters: ["dev_d"], suggestedBy: "Table 7" },
+    { songId: 13, votes: 3,  voters: [], suggestedBy: "Table 1" },
+    { songId: 25, votes: 2,  voters: [], suggestedBy: "Table 3" },
+  ],
+  djMode: false,
+  genres: [...GENRES],
+  blacklist: [...BLACKLIST],
+  suggestionsUsed: 0,
+  sessionStart: Date.now(),
+};
+
+// Load persisted state
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    const parsed = JSON.parse(saved);
+    // Reset session if more than 30 min
+    if (Date.now() - parsed.sessionStart > 30 * 60 * 1000) {
+      parsed.suggestionsUsed = 0;
+      parsed.sessionStart = Date.now();
+    }
+    state = { ...state, ...parsed };
+  }
+} catch(e) {}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  broadcastState();
+}
+
+// ─── BROADCAST CHANNEL ─────────────────────────────────
+
+let channel;
+try {
+  channel = new BroadcastChannel('crowdplay_sync');
+  channel.onmessage = (e) => {
+    if (e.data.type === 'state_update') {
+      state = { ...state, ...e.data.state };
+      renderAll();
+    }
+  };
+} catch(e) {}
+
+function broadcastState() {
+  if (channel) {
+    try { channel.postMessage({ type: 'state_update', state }); } catch(e) {}
+  }
+}
+
+// ─── THEME TOGGLE ───────────────────────────────────────
+
+function initTheme() {
+  const saved = localStorage.getItem('crowdplay_theme');
+  if (saved === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+    document.getElementById('themeIcon').textContent = '🌙';
+  }
+}
+
+function toggleTheme() {
+  const icon = document.getElementById('themeIcon');
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+
+  icon.classList.add('spin');
+  setTimeout(() => icon.classList.remove('spin'), 500);
+
+  if (isLight) {
+    document.documentElement.removeAttribute('data-theme');
+    icon.textContent = '☀️';
+    localStorage.setItem('crowdplay_theme', 'dark');
+  } else {
+    document.documentElement.setAttribute('data-theme', 'light');
+    icon.textContent = '🌙';
+    localStorage.setItem('crowdplay_theme', 'light');
+  }
+}
+
+initTheme();
+
+// ─── VIEW SWITCHING ─────────────────────────────────────
+
+function switchView(view) {
+  document.querySelectorAll('.app-view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.mode-btn').forEach(b => {
+    if (!b.classList.contains('theme-toggle')) b.classList.remove('active');
+  });
+
+  if (view === 'client') {
+    document.getElementById('clientView').classList.add('active');
+    document.querySelectorAll('.mode-btn')[0].classList.add('active');
+  } else {
+    document.getElementById('managerView').classList.add('active');
+    document.querySelectorAll('.mode-btn')[1].classList.add('active');
+  }
+}
+
+// ─── SONG HELPERS ───────────────────────────────────────
+
+function getSong(id) { return SONGS_DB.find(s => s.id === id); }
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}:${s.toString().padStart(2, '0')}`;
+}
+
+// ─── TOAST NOTIFICATION ─────────────────────────────────
+
+function showToast(msg, type = '') {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = 'toast ' + type;
+  // Force reflow
+  toast.offsetHeight;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ─── CLIENT: RENDER ─────────────────────────────────────
+
+function renderNowPlaying() {
+  const song = getSong(state.nowPlaying.songId);
+  if (!song) return;
+
+  document.getElementById('npTitle').textContent = song.title;
+  document.getElementById('npArtist').textContent = song.artist;
+  document.getElementById('npArt').textContent = song.emoji;
+  document.getElementById('npProgress').style.width = state.nowPlaying.progress + '%';
+
+  const elapsed = Math.floor(song.duration * state.nowPlaying.progress / 100);
+  document.getElementById('npCurrent').textContent = formatTime(elapsed);
+  document.getElementById('npTotal').textContent = formatTime(song.duration);
+  document.getElementById('npSuggestedBy').textContent =
+    state.nowPlaying.suggestedBy ? `Suggéré par ${state.nowPlaying.suggestedBy}` : '';
+
+  // Manager now playing
+  document.getElementById('mgrNpTitle').textContent = song.title;
+  document.getElementById('mgrNpArtist').textContent = song.artist;
+  document.getElementById('mgrNpArt').textContent = song.emoji;
+}
+
+function renderQueue() {
+  // Sort by votes descending
+  const sorted = [...state.queue].sort((a, b) => b.votes - a.votes);
+
+  // Client queue
+  const clientList = document.getElementById('queueList');
+  clientList.innerHTML = sorted.map((item, i) => {
+    const song = getSong(item.songId);
+    if (!song) return '';
+    const hasVoted = item.voters.includes(deviceId);
+    return `
+      <div class="queue-item" style="animation-delay:${i * 0.05}s">
+        <div class="queue-rank ${i === 0 ? 'top' : ''}">${i + 1}</div>
+        <div class="queue-art">
+          <div class="queue-art-placeholder">${song.emoji}</div>
+        </div>
+        <div class="queue-info">
+          <div class="queue-title">${song.title}</div>
+          <div class="queue-artist">${song.artist}</div>
+        </div>
+        <button class="vote-btn ${hasVoted ? 'voted' : ''}" onclick="vote(${item.songId})">
+          <span class="vote-arrow">▲</span>
+          <span class="vote-count">${item.votes}</span>
+        </button>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('queueCount').textContent = `${sorted.length} titre${sorted.length !== 1 ? 's' : ''}`;
+
+  // Manager queue
+  const mgrList = document.getElementById('mgrQueueList');
+  mgrList.innerHTML = sorted.map((item, i) => {
+    const song = getSong(item.songId);
+    if (!song) return '';
+    return `
+      <div class="mgr-queue-item">
+        <div class="queue-art" style="width:40px;height:40px;">
+          <div class="queue-art-placeholder" style="font-size:1rem;">${song.emoji}</div>
+        </div>
+        <div class="mgr-queue-info">
+          <div class="mgr-queue-title">${song.title}</div>
+          <div class="mgr-queue-meta">
+            <span>${song.artist}</span>
+            <span>· ${item.suggestedBy || 'Auto'}</span>
+          </div>
+        </div>
+        <div class="mgr-queue-votes">+${item.votes}</div>
+        <div class="mgr-queue-actions">
+          <button class="mgr-action-btn boost" onclick="boostTrack(${item.songId})" title="Boost">⬆</button>
+          <button class="mgr-action-btn pin" onclick="pinTrack(${item.songId})" title="Pin">📌</button>
+          <button class="mgr-action-btn danger" onclick="vetoTrack(${item.songId})" title="Veto">✕</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderSuggestionsLeft() {
+  const left = Math.max(0, 2 - state.suggestionsUsed);
+  document.getElementById('suggestionsLeft').textContent = left;
+}
+
+// ─── CLIENT: SEARCH ─────────────────────────────────────
+
+let searchTimeout;
+
+document.getElementById('searchInput').addEventListener('input', function(e) {
+  const val = e.target.value.trim();
+  const clearBtn = document.getElementById('searchClear');
+
+  if (val.length > 0) {
+    clearBtn.classList.add('visible');
+  } else {
+    clearBtn.classList.remove('visible');
+    document.getElementById('searchResults').innerHTML = '';
+    return;
+  }
+
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(() => searchSongs(val), 200);
+});
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchClear').classList.remove('visible');
+  document.getElementById('searchResults').innerHTML = '';
+}
+
+function searchSongs(query) {
+  const q = query.toLowerCase();
+  const activeGenres = state.genres.filter(g => g.active).map(g => g.id);
+  const queueIds = state.queue.map(i => i.songId);
+
+  const results = SONGS_DB
+    .filter(s =>
+      (s.title.toLowerCase().includes(q) || s.artist.toLowerCase().includes(q)) &&
+      activeGenres.includes(s.genre) &&
+      !state.blacklist.some(b => s.artist.toLowerCase().includes(b.toLowerCase())) &&
+      s.id !== state.nowPlaying.songId
+    )
+    .slice(0, 6);
+
+  const container = document.getElementById('searchResults');
+  if (results.length === 0) {
+    container.innerHTML = `<div class="search-results-header" style="text-align:center;padding:20px;color:var(--text-muted);">Aucun résultat</div>`;
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="search-results-header">Résultats</div>
+    ${results.map(song => {
+      const inQueue = queueIds.includes(song.id);
+      return `
+        <div class="search-result-item" onclick="${inQueue ? '' : `suggestSong(${song.id})`}">
+          <div class="sr-art">
+            <div class="sr-art-placeholder">${song.emoji}</div>
+          </div>
+          <div class="sr-info">
+            <div class="sr-title">${song.title}</div>
+            <div class="sr-artist">${song.artist} · ${formatTime(song.duration)}</div>
+          </div>
+          <button class="sr-add-btn ${inQueue ? 'added' : ''}" ${inQueue ? 'disabled' : ''}>
+            ${inQueue ? '✓' : '+'}
+          </button>
+        </div>
+      `;
+    }).join('')}
+  `;
+}
+
+// ─── CLIENT: SUGGEST & VOTE ─────────────────────────────
+
+function suggestSong(songId) {
+  if (state.djMode) {
+    showToast('Mode DJ actif — suggestions désactivées', 'error');
+    return;
+  }
+
+  if (state.suggestionsUsed >= 2) {
+    showToast('Limite de 2 suggestions atteinte', 'error');
+    return;
+  }
+
+  // Check if already in queue
+  if (state.queue.find(i => i.songId === songId)) {
+    showToast('Ce titre est déjà dans la file', 'error');
+    return;
+  }
+
+  const song = getSong(songId);
+  state.queue.push({
+    songId,
+    votes: 1,
+    voters: [deviceId],
+    suggestedBy: "Vous"
+  });
+  state.suggestionsUsed++;
+
+  saveState();
+  renderAll();
+  clearSearch();
+  showToast(`"${song.title}" ajouté à la file !`, 'success');
+}
+
+function vote(songId) {
+  const item = state.queue.find(i => i.songId === songId);
+  if (!item) return;
+
+  const idx = item.voters.indexOf(deviceId);
+  if (idx >= 0) {
+    // Remove vote
+    item.voters.splice(idx, 1);
+    item.votes = Math.max(0, item.votes - 1);
+  } else {
+    // Add vote
+    item.voters.push(deviceId);
+    item.votes++;
+  }
+
+  saveState();
+  renderAll();
+}
+
+// ─── MANAGER: CONTROLS ─────────────────────────────────
+
+function toggleDJMode() {
+  state.djMode = !state.djMode;
+  document.getElementById('djToggle').classList.toggle('active', state.djMode);
+  document.getElementById('djBanner').classList.toggle('active', state.djMode);
+  saveState();
+  showToast(state.djMode ? '🎧 Mode DJ activé' : 'Mode DJ désactivé', state.djMode ? '' : 'success');
+}
+
+function skipTrack() {
+  if (state.queue.length === 0) {
+    showToast('File d\'attente vide', 'error');
+    return;
+  }
+
+  // Sort and take top
+  state.queue.sort((a, b) => b.votes - a.votes);
+  const next = state.queue.shift();
+  const song = getSong(next.songId);
+
+  state.nowPlaying = {
+    songId: next.songId,
+    progress: 0,
+    suggestedBy: next.suggestedBy
+  };
+
+  saveState();
+  renderAll();
+  showToast(`Lecture : "${song.title}"`, 'playing');
+}
+
+function vetoTrack(songId) {
+  const song = getSong(songId);
+  state.queue = state.queue.filter(i => i.songId !== songId);
+  saveState();
+  renderAll();
+  showToast(`"${song.title}" retiré`, 'error');
+}
+
+function boostTrack(songId) {
+  const item = state.queue.find(i => i.songId === songId);
+  if (!item) return;
+  item.votes += 10;
+  const song = getSong(songId);
+  saveState();
+  renderAll();
+  showToast(`"${song.title}" boosté !`, 'success');
+}
+
+function pinTrack(songId) {
+  const item = state.queue.find(i => i.songId === songId);
+  if (!item) return;
+  item.votes = 999;
+  const song = getSong(songId);
+  saveState();
+  renderAll();
+  showToast(`"${song.title}" épinglé en tête`, 'success');
+}
+
+// ─── MANAGER: ANALYTICS ─────────────────────────────────
+
+function renderHourlyChart() {
+  const maxVal = Math.max(...HOURLY_DATA.map(d => d.val));
+  const chart = document.getElementById('hourlyChart');
+  chart.innerHTML = HOURLY_DATA.map(d => {
+    const pct = (d.val / maxVal) * 85;
+    return `
+      <div class="bar-col">
+        <div class="bar-fill" style="height:${pct}%" data-val="${d.val}"></div>
+        <div class="bar-label">${d.hour}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderTopSongs() {
+  const topSongs = [
+    { id: 5, plays: 18 },
+    { id: 1, plays: 15 },
+    { id: 3, plays: 12 },
+    { id: 10, plays: 9 },
+    { id: 6, plays: 7 },
+  ];
+
+  const list = document.getElementById('topSongsList');
+  list.innerHTML = topSongs.map((item, i) => {
+    const song = getSong(item.id);
+    return `
+      <div class="top-song">
+        <div class="top-rank">${i + 1}</div>
+        <div class="top-song-info">
+          <div class="top-song-title">${song.title}</div>
+          <div class="top-song-artist">${song.artist}</div>
+        </div>
+        <div class="top-song-plays">${item.plays}×</div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ─── MANAGER: CONFIG ────────────────────────────────────
+
+function renderGenreTags() {
+  const container = document.getElementById('genreTags');
+  container.innerHTML = state.genres.map(g => `
+    <button class="genre-tag ${g.active ? 'active' : ''}" onclick="toggleGenre('${g.id}')">
+      ${g.label}
+    </button>
+  `).join('');
+}
+
+function toggleGenre(id) {
+  const genre = state.genres.find(g => g.id === id);
+  if (genre) genre.active = !genre.active;
+  saveState();
+  renderGenreTags();
+}
+
+function renderBlacklist() {
+  const container = document.getElementById('blacklistItems');
+  container.innerHTML = state.blacklist.map(name => `
+    <div class="blacklist-tag">
+      ${name}
+      <span class="blacklist-remove" onclick="removeBlacklist('${name}')">✕</span>
+    </div>
+  `).join('');
+}
+
+function addBlacklist() {
+  const input = document.getElementById('blacklistInput');
+  const val = input.value.trim();
+  if (val && !state.blacklist.includes(val)) {
+    state.blacklist.push(val);
+    saveState();
+    renderBlacklist();
+    input.value = '';
+    showToast(`"${val}" ajouté à la blacklist`, 'success');
+  }
+}
+
+function removeBlacklist(name) {
+  state.blacklist = state.blacklist.filter(b => b !== name);
+  saveState();
+  renderBlacklist();
+}
+
+function renderEnergySliders() {
+  const container = document.getElementById('energySliders');
+  container.innerHTML = PLANNING.map((slot, i) => {
+    const label = slot.energy <= 30 ? 'Chill' : slot.energy <= 60 ? 'Modéré' : 'Intense';
+    const cls = slot.energy <= 30 ? 'chill' : slot.energy <= 60 ? 'medium' : 'high';
+    return `
+      <div class="energy-row">
+        <div class="energy-time">${slot.time}</div>
+        <input type="range" class="energy-slider" min="0" max="100" value="${slot.energy}"
+               oninput="updateEnergy(${i}, this.value)">
+        <div class="energy-label ${cls}" id="energyLabel${i}">${label}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function updateEnergy(idx, val) {
+  PLANNING[idx].energy = parseInt(val);
+  const label = val <= 30 ? 'Chill' : val <= 60 ? 'Modéré' : 'Intense';
+  const cls = val <= 30 ? 'chill' : val <= 60 ? 'medium' : 'high';
+  const el = document.getElementById(`energyLabel${idx}`);
+  el.textContent = label;
+  el.className = `energy-label ${cls}`;
+  renderPlanning();
+}
+
+function renderPlanning() {
+  const container = document.getElementById('planningGrid');
+  container.innerHTML = PLANNING.map(slot => {
+    const pct = slot.energy;
+    return `
+      <div class="planning-slot">
+        <div class="planning-time">${slot.time}</div>
+        <div class="planning-mood">${slot.mood}</div>
+        <div class="planning-energy" style="background:var(--bg-elevated);">
+          <div style="width:${pct}%;height:100%;border-radius:2px;background:${slot.color};transition:width 0.3s;"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ─── PROGRESS SIMULATION ────────────────────────────────
+
+setInterval(() => {
+  state.nowPlaying.progress += 0.5;
+  if (state.nowPlaying.progress >= 100) {
+    // Auto-play next
+    if (state.queue.length > 0) {
+      state.queue.sort((a, b) => b.votes - a.votes);
+      const next = state.queue.shift();
+      const song = getSong(next.songId);
+
+      // Notify if it was user's suggestion
+      if (next.voters.includes(deviceId) || next.suggestedBy === "Vous") {
+        setTimeout(() => showToast(`Ton titre passe maintenant : "${song.title}" !`, 'playing'), 500);
+      }
+
+      state.nowPlaying = { songId: next.songId, progress: 0, suggestedBy: next.suggestedBy };
+    } else {
+      // Loop current
+      state.nowPlaying.progress = 0;
+    }
+    saveState();
+    renderAll();
+  }
+
+  // Update progress bar only
+  const song = getSong(state.nowPlaying.songId);
+  if (song) {
+    const bar = document.getElementById('npProgress');
+    if (bar) bar.style.width = state.nowPlaying.progress + '%';
+    const elapsed = Math.floor(song.duration * state.nowPlaying.progress / 100);
+    const cur = document.getElementById('npCurrent');
+    if (cur) cur.textContent = formatTime(elapsed);
+  }
+}, 1000);
+
+// ─── RENDER ALL ─────────────────────────────────────────
+
+function renderAll() {
+  renderNowPlaying();
+  renderQueue();
+  renderSuggestionsLeft();
+  renderGenreTags();
+  renderBlacklist();
+  renderEnergySliders();
+  renderPlanning();
+  renderHourlyChart();
+  renderTopSongs();
+
+  // DJ mode state
+  document.getElementById('djToggle').classList.toggle('active', state.djMode);
+  document.getElementById('djBanner').classList.toggle('active', state.djMode);
+}
+
+// ─── INIT ───────────────────────────────────────────────
+
+renderAll();
+
+// Simulate some initial stats variation
+setInterval(() => {
+  const s = document.getElementById('statSuggestions');
+  const v = document.getElementById('statVotes');
+  const u = document.getElementById('statUsers');
+  if (s) s.textContent = 24 + Math.floor(Math.random() * 3);
+  if (v) v.textContent = 89 + Math.floor(Math.random() * 5);
+  if (u) u.textContent = 14 + Math.floor(Math.random() * 4);
+}, 5000);
+</script>
+</body>
+</html>
